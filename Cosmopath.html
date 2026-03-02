@@ -1,0 +1,1164 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cosmo Paths - Journey Through the Solar System</title>
+    <script src="https://res.gemcoder.com/js/reload.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              space: {
+                900: '#05070a',
+                800: '#0d1117',
+                700: '#161b22'
+              },
+              stellar: '#6366f1'
+            },
+            animation: {
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 10s ease-in-out infinite',
+              'spin-slow': 'spin 20s linear infinite'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': {
+                  transform: 'translateY(0) translateX(0)'
+                },
+                '50%': {
+                  transform: 'translateY(-20px) translateX(10px)'
+                }
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body {
+          background-color: #05070a;
+          color: #e2e8f0;
+          overflow-x: hidden;
+          scroll-behavior: smooth;
+      }
+      .glass-card {
+          background: rgba(255, 255, 255, 0.03);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .star-bg {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: -1;
+          background: radial-gradient(circle at center, #111827 0%, #05070a 100%);
+      }
+      .planet-glow {
+          filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.3));
+      }
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      ::-webkit-scrollbar {
+          width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+          background: #05070a;
+      }
+      ::-webkit-scrollbar-thumb {
+          background: #1e293b;
+          border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+          background: #6366f1;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased">
+    <!-- [MODULE] 1a2_Background Elements -->
+    <div class="star-bg">
+      <div class="absolute inset-0 opacity-30" id="stars-container"></div>
+    </div>
+    <!-- [/MODULE] 1a2_Background Elements -- Fixed background with star particles -->
+    <!-- [MODULE] 3b4_Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5">
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-user-astronaut text-stellar text-2xl"> </i>
+          <span class="text-xl font-bold tracking-tighter uppercase">
+            Cosmo
+            <span class="text-stellar"> PATHS </span>
+          </span>
+        </div>
+        <div
+          class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest"
+        >
+          <a class="hover:text-stellar transition-colors" href="#intro">
+            Introduction
+          </a>
+          <a class="hover:text-stellar transition-colors" href="#inner">
+            Inner Planets
+          </a>
+          <a class="hover:text-stellar transition-colors" href="#outer">
+            Outer Planets
+          </a>
+          <a class="hover:text-stellar transition-colors" href="#dwarf">
+            Dwarf Planets
+          </a>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a
+            class="text-white/60 hover:text-white transition-colors"
+            href="https://www.tiktok.com/"
+            target="_blank"
+          >
+            <i class="fab fa-tiktok"> </i>
+          </a>
+          <a
+            class="bg-stellar px-5 py-2 rounded-full text-xs font-bold hover:bg-indigo-500 transition-all"
+            href="#intro"
+          >
+            JOIN MISSION
+          </a>
+        </div>
+      </div>
+    </nav>
+    <!-- [/MODULE] 3b4_Navigation -- Main navigation bar with links and social icons -->
+    <!-- [MODULE] 5c6_Hero Section -->
+    <section
+      class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      id="intro"
+    >
+      <div
+        class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10"
+      >
+        <div class="space-y-8">
+          <div
+            class="inline-block px-4 py-1 rounded-full border border-stellar/30 bg-stellar/10 text-stellar text-xs font-bold tracking-widest uppercase"
+          >
+            Astronomy Guide 2026
+          </div>
+          <h1 class="text-6xl md:text-8xl font-black leading-none">
+            PLANET
+            <br />
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-stellar to-purple-400"
+            >
+              WANDERER
+            </span>
+          </h1>
+          <div class="max-w-lg space-y-4 text-gray-400 leading-relaxed">
+            <p>
+              <strong class="text-white"> What is a planet? </strong>
+              <br />
+              The word traces back to the ancient Greek word
+              <span class="text-white italic"> planēt </span>
+              , which means "wanderer." A more modern definition defines a
+              planet as "any of the large bodies that revolve around the Sun in
+              the solar system."
+            </p>
+            <p>
+              In 2006, the IAU agreed on a new definition that caused Pluto's
+              famous "demotion" to a dwarf planet, reducing the solar system
+              census from nine planets to eight.
+            </p>
+          </div>
+          <div class="flex space-x-4">
+            <button
+              class="px-8 py-4 bg-white text-black font-bold rounded-sm hover:bg-stellar hover:text-white transition-all duration-300"
+              onclick='document.getElementById("inner").scrollIntoView({behavior: "smooth"})'
+            >
+              EXPLORE SYSTEM
+            </button>
+            <a
+              class="yt-a-defalut-link"
+              target="_top"
+              is-page="false"
+              href="https://science.nasa.gov/solar-system/"
+              custom-href
+              onclick
+              custom-a="true"
+              is-add="false"
+              style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+            >
+              <button
+                class="px-8 py-4 border border-white/20 font-bold rounded-sm hover:bg-white/5 transition-all yt-editor"
+                data-selectorname="#id-pnrtj"
+                style
+              >
+                LEARN MORE
+              </button>
+            </a>
+          </div>
+        </div>
+        <div class="relative flex justify-center items-center">
+          <div
+            class="absolute w-96 h-96 bg-stellar/20 rounded-full blur-3xl animate-pulse-slow"
+          ></div>
+          <img
+            alt="Venus"
+            class="w-full max-w-md animate-float planet-glow relative z-10"
+            src="https://www.synthoframe.com/staticResource/echoAiSystemImages/4fb74877e765fe73ccdd068b24ac7aad.png"
+          />
+        </div>
+      </div>
+      <div
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-white/30"
+      >
+        <i class="fas fa-chevron-down text-2xl"> </i>
+      </div>
+    </section>
+    <!-- [/MODULE] 5c6_Hero Section -- Introduction and main visual -->
+    <!-- [MODULE] 7d8_Inner Planets Section -->
+    <section class="py-32 bg-space-800/50" id="inner">
+      <div class="container mx-auto px-6">
+        <div class="mb-20 text-center">
+          <h2 class="text-4xl font-bold mb-4">The Inner Planets</h2>
+          <p class="text-gray-400 max-w-2xl mx-auto">
+            The first four planets from the Sun are known as terrestrial planets
+            because they have solid surfaces.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Mercury -->
+          <div
+            class="glass-card p-8 rounded-2xl group hover:border-stellar/50 transition-all duration-500"
+          >
+            <div class="h-48 mb-6 overflow-hidden rounded-xl">
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/mercury/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Mercury"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/657c2e4f25a753fa43c522cda5c5de34.png"
+                  data-selectorname="#id-x997e"
+                  style
+                />
+              </a>
+            </div>
+            <a
+              class="yt-a-defalut-link"
+              target="_top"
+              is-page="false"
+              href="https://science.nasa.gov/mercury/"
+              custom-href
+              onclick
+              custom-a="true"
+              is-add="true"
+              style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+            >
+              <h3
+                class="text-2xl font-bold mb-2 yt-editor"
+                style
+                data-selectorname="#id-30ast"
+              >
+                Mercury
+              </h3>
+            </a>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              The planet nearest to the Sun, and the smallest planet in our
+              solar system.
+            </p>
+          </div>
+          <!-- Venus -->
+          <div
+            class="glass-card p-8 rounded-2xl group hover:border-stellar/50 transition-all duration-500"
+          >
+            <div class="h-48 mb-6 overflow-hidden rounded-xl">
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/venus/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Venus"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/3e50daea2aa2ee0a330b1f2936d5dab0.png"
+                  data-selectorname="#id-lzyg5"
+                  style
+                />
+              </a>
+            </div>
+            <a
+              class="yt-a-defalut-link"
+              target="_top"
+              is-page="false"
+              href="https://science.nasa.gov/venus/"
+              custom-href
+              onclick
+              custom-a="true"
+              is-add="true"
+              style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+            >
+              <h3
+                class="text-2xl font-bold mb-2 yt-editor"
+                style
+                data-selectorname="#id-v9wdk"
+              >
+                Venus
+              </h3>
+            </a>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              The second planet from the Sun, and the sixth largest planet.
+            </p>
+          </div>
+          <!-- Earth -->
+          <div
+            class="glass-card p-8 rounded-2xl group hover:border-stellar/50 transition-all duration-500"
+          >
+            <div class="h-48 mb-6 overflow-hidden rounded-xl">
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/earth/facts/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Earth"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/4799aa540767cc528ffea1a8d0341c5d.png"
+                  data-selectorname="#id-wzea9"
+                  style
+                />
+              </a>
+            </div>
+            <a
+              class="yt-a-defalut-link"
+              target="_top"
+              is-page="false"
+              href="https://science.nasa.gov/earth/facts/"
+              custom-href
+              onclick
+              custom-a="true"
+              is-add="true"
+              style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+            >
+              <h3
+                class="text-2xl font-bold mb-2 yt-editor"
+                data-selectorname="#id-mgn08"
+              >
+                Earth
+              </h3>
+            </a>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Our home planet – the third planet from the Sun, and the fifth
+              largest planet.
+            </p>
+          </div>
+          <!-- Mars -->
+          <div
+            class="glass-card p-8 rounded-2xl group hover:border-stellar/50 transition-all duration-500"
+          >
+            <div class="h-48 mb-6 overflow-hidden rounded-xl">
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/mars/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Mars"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/f180b27d643ab90be53d5ff082c15602.png"
+                  data-selectorname="#id-rpshv"
+                  style
+                />
+              </a>
+            </div>
+            <a
+              class="yt-a-defalut-link"
+              target="_top"
+              is-page="false"
+              href="https://science.nasa.gov/mars/"
+              custom-href
+              onclick
+              custom-a="true"
+              is-add="true"
+              style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+            >
+              <h3
+                class="text-2xl font-bold mb-2 yt-editor"
+                data-selectorname="#id-693ev"
+              >
+                Mars
+              </h3>
+            </a>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              The fourth planet from the Sun, and the seventh largest planet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- [/MODULE] 7d8_Inner Planets Section -- Grid display of terrestrial planets -->
+    <!-- [MODULE] 9e0_Outer Planets Section -->
+    <section class="py-32 relative overflow-hidden" id="outer">
+      <div class="container mx-auto px-6 relative z-10">
+        <div
+          class="flex flex-col md:flex-row items-end justify-between mb-16 gap-6"
+        >
+          <div class="max-w-2xl">
+            <h2 class="text-5xl font-black mb-6">THE GAS & ICE GIANTS</h2>
+            <p class="text-xl text-gray-400">
+              The giant planets in the outer solar system don't have hard
+              surfaces. Instead, they have swirling gases above a core.
+            </p>
+          </div>
+          <div class="flex space-x-2">
+            <button
+              class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+              id="prev-outer"
+            >
+              <i class="fas fa-arrow-left"> </i>
+            </button>
+            <button
+              class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+              id="next-outer"
+            >
+              <i class="fas fa-arrow-right"> </i>
+            </button>
+          </div>
+        </div>
+        <div
+          class="flex space-x-8 overflow-x-auto pb-12 snap-x no-scrollbar"
+          id="outer-slider"
+        >
+          <!-- Jupiter -->
+          <div
+            class="min-w-[350px] md:min-w-[450px] snap-start glass-card rounded-3xl overflow-hidden group"
+          >
+            <div class="relative h-64">
+              <img
+                alt="Jupiter"
+                class="w-full h-full object-cover"
+                src="https://www.synthoframe.com/staticResource/echoAiSystemImages/398520d89c808f823bd57a2f3e6d6197.png"
+              />
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/jupiter/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent yt-editor"
+                  data-selectorname="#id-2j97h"
+                  style
+                ></div>
+              </a>
+            </div>
+            <div class="p-8">
+              <span
+                class="text-stellar font-bold text-xs tracking-widest uppercase"
+              >
+                Gas Giant
+              </span>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/jupiter/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h3
+                  class="text-3xl font-bold mt-2 mb-4 yt-editor"
+                  data-selectorname="#id-crrhp"
+                  style
+                >
+                  Jupiter
+                </h3>
+              </a>
+              <p class="text-gray-400">
+                The fifth planet from the Sun, and the largest planet in our
+                solar system.
+              </p>
+            </div>
+          </div>
+          <!-- Saturn -->
+          <div
+            class="min-w-[350px] md:min-w-[450px] snap-start glass-card rounded-3xl overflow-hidden group"
+          >
+            <div class="relative h-64">
+              <img
+                alt="Saturn"
+                class="w-full h-full object-cover"
+                src="https://www.synthoframe.com/staticResource/echoAiSystemImages/32a87c3d4208af3978fe6d2019416cf6.png"
+              />
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/saturn/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent yt-editor"
+                  data-selectorname="#id-9jgb6"
+                  style
+                ></div>
+              </a>
+            </div>
+            <div class="p-8">
+              <span
+                class="text-stellar font-bold text-xs tracking-widest uppercase"
+              >
+                Gas Giant
+              </span>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/saturn/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h3
+                  class="text-3xl font-bold mt-2 mb-4 yt-editor"
+                  data-selectorname="#id-lnnr6"
+                >
+                  Saturn
+                </h3>
+              </a>
+              <p class="text-gray-400">
+                The sixth planet from the Sun, the second largest planet in our
+                solar system.
+              </p>
+            </div>
+          </div>
+          <!-- Uranus -->
+          <div
+            class="min-w-[350px] md:min-w-[450px] snap-start glass-card rounded-3xl overflow-hidden group"
+          >
+            <div class="relative h-64">
+              <img
+                alt="Uranus"
+                class="w-full h-full object-cover"
+                src="https://www.synthoframe.com/staticResource/echoAiSystemImages/fdbb4939fa931135e1ae70f52a900667.png"
+              />
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/uranus/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent yt-editor"
+                  data-selectorname="#id-1ws9w"
+                  style
+                ></div>
+              </a>
+            </div>
+            <div class="p-8">
+              <span
+                class="text-cyan-400 font-bold text-xs tracking-widest uppercase"
+              >
+                Ice Giant
+              </span>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/uranus/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h3
+                  class="text-3xl font-bold mt-2 mb-4 yt-editor"
+                  data-selectorname="#id-6837j"
+                >
+                  Uranus
+                </h3>
+              </a>
+              <p class="text-gray-400">
+                The seventh planet from the Sun, and the third largest planet in
+                our solar system.
+              </p>
+            </div>
+          </div>
+          <!-- Neptune -->
+          <div
+            class="min-w-[350px] md:min-w-[450px] snap-start glass-card rounded-3xl overflow-hidden group"
+          >
+            <div class="relative h-64">
+              <img
+                alt="Neptune"
+                class="w-full h-full object-cover"
+                src="https://www.synthoframe.com/staticResource/echoAiSystemImages/0b2dda79f7d83d445d36115ffdeaa55e.png"
+              />
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/neptune/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent yt-editor"
+                  data-selectorname="#id-xkikb"
+                  style
+                ></div>
+              </a>
+            </div>
+            <div class="p-8">
+              <span
+                class="text-blue-500 font-bold text-xs tracking-widest uppercase"
+              >
+                Ice Giant
+              </span>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/neptune/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h3
+                  class="text-3xl font-bold mt-2 mb-4 yt-editor"
+                  data-selectorname="#id-tkiyv"
+                  style
+                >
+                  Neptune
+                </h3>
+              </a>
+              <p class="text-gray-400">
+                The eighth and most distant planet in our solar system. It's the
+                fourth largest planet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- [/MODULE] 9e0_Outer Planets Section -- Horizontal scrolling section for giants -->
+    <!-- [MODULE] 1f2_Dwarf Planets Section -->
+    <section class="py-32 bg-space-900" id="dwarf">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col items-center text-center mb-20">
+          <div class="w-20 h-1 bg-stellar mb-8"></div>
+          <h2 class="text-4xl font-bold mb-6">The Dwarf Planets</h2>
+          <p class="text-gray-400 max-w-3xl">
+            Beyond the main eight, these smaller worlds have redefined our
+            understanding of the solar system's boundaries.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <!-- Pluto -->
+          <div class="flex space-x-6 items-start">
+            <div
+              class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-white/10"
+            >
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/pluto/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Pluto"
+                  class="w-full h-full object-cover yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/c8b598813b34e3743344a5ca40f6a17f.png"
+                  data-selectorname="#id-u0127"
+                  style
+                />
+              </a>
+            </div>
+            <div>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/pluto/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h4
+                  class="text-xl font-bold mb-2 yt-editor"
+                  data-selectorname="#id-ng63i"
+                >
+                  Pluto
+                </h4>
+              </a>
+              <p class="text-sm text-gray-400">
+                Long considered our ninth planet. Reclassified as a dwarf planet
+                in 2006 by the IAU.
+              </p>
+            </div>
+          </div>
+          <!-- Eris -->
+          <div class="flex space-x-6 items-start">
+            <div
+              class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-white/10"
+            >
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/eris/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Eris"
+                  class="w-full h-full object-cover yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/cfc27db27d011fe6a67c117d4edb3a1d.png"
+                  data-selectorname="#id-xc6jp"
+                  style
+                />
+              </a>
+            </div>
+            <div>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/eris/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h4
+                  class="text-xl font-bold mb-2 yt-editor"
+                  data-selectorname="#id-ltcj9"
+                >
+                  Eris
+                </h4>
+              </a>
+              <p class="text-sm text-gray-400">
+                Its discovery triggered the debate that led to the clarification
+                of the definition of a planet.
+              </p>
+            </div>
+          </div>
+          <!-- Ceres -->
+          <div class="flex space-x-6 items-start">
+            <div
+              class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-white/10"
+            >
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/ceres/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Ceres"
+                  class="w-full h-full object-cover yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/2ee928deecdcd36694f9dd0e417dd436.png"
+                  data-selectorname="#id-qsg6a"
+                  style
+                />
+              </a>
+            </div>
+            <div>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/ceres/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h4
+                  class="text-xl font-bold mb-2 yt-editor"
+                  data-selectorname="#id-h5oyb"
+                >
+                  Ceres
+                </h4>
+              </a>
+              <p class="text-sm text-gray-400">
+                The largest object in the asteroid belt and the only dwarf
+                planet in the inner solar system.
+              </p>
+            </div>
+          </div>
+          <!-- Makemake -->
+          <div class="flex space-x-6 items-start">
+            <div
+              class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-white/10"
+            >
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/makemake/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Makemake"
+                  class="w-full h-full object-cover yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/97d1a79ddca462ed3cf5e9b2ec032f96.png"
+                  data-selectorname="#id-gwkbc"
+                  style
+                />
+              </a>
+            </div>
+            <div>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/makemake/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h4
+                  class="text-xl font-bold mb-2 yt-editor"
+                  data-selectorname="#id-d66zq"
+                  style
+                >
+                  Makemake
+                </h4>
+              </a>
+              <p class="text-sm text-gray-400">
+                Slightly smaller than Pluto, and the second-brightest object in
+                the Kuiper Belt.
+              </p>
+            </div>
+          </div>
+          <!-- Haumea -->
+          <div class="flex space-x-6 items-start">
+            <div
+              class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden border-2 border-white/10"
+            >
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/haumea/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <img
+                  alt="Haumea"
+                  class="w-full h-full object-cover yt-editor"
+                  src="https://www.synthoframe.com/staticResource/echoAiSystemImages/09062a3f092a1206bed5fda79c3c94ca.png"
+                  data-selectorname="#id-r9cb8"
+                />
+              </a>
+            </div>
+            <div>
+              <a
+                class="yt-a-defalut-link"
+                target="_top"
+                is-page="false"
+                href="https://science.nasa.gov/dwarf-planets/haumea/"
+                custom-href
+                onclick
+                custom-a="true"
+                is-add="true"
+                style="display: inline; padding: 0px; border: 0px; box-shadow: none;"
+              >
+                <h4
+                  class="text-xl font-bold mb-2 yt-editor"
+                  data-selectorname="#id-q56jl"
+                >
+                  Haumea
+                </h4>
+              </a>
+              <p class="text-sm text-gray-400">
+                Oval-shaped and one of the fastest rotating large objects in our
+                solar system.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- [/MODULE] 1f2_Dwarf Planets Section -- List of dwarf planets -->
+    <!-- [MODULE] 3g4_Footer -->
+    <footer class="py-20 border-t border-white/5 bg-space-900">
+      <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-16">
+          <div class="col-span-2">
+            <div class="flex items-center space-x-2 mb-6">
+              <i class="fas fa-user-astronaut text-stellar text-3xl"> </i>
+              <span class="text-2xl font-bold tracking-tighter uppercase">
+                Cosmo
+                <span class="text-stellar"> PATHS </span>
+              </span>
+            </div>
+            <p class="text-gray-500 max-w-sm">
+              Exploring the vast wonders of our solar system and beyond. Join us
+              in our journey through the stars.
+            </p>
+          </div>
+          <div>
+            <h5 class="font-bold mb-6 uppercase tracking-widest text-sm">
+              Quick Links
+            </h5>
+            <ul class="space-y-4 text-gray-400 text-sm">
+              <li>
+                <a class="hover:text-stellar transition-colors" href="#intro">
+                  Solar System
+                </a>
+              </li>
+              <li>
+                <a class="hover:text-stellar transition-colors" href="#inner">
+                  Inner Planets
+                </a>
+              </li>
+              <li>
+                <a class="hover:text-stellar transition-colors" href="#outer">
+                  Outer Planets
+                </a>
+              </li>
+              <li>
+                <a class="hover:text-stellar transition-colors" href="#dwarf">
+                  Dwarf Planets
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-bold mb-6 uppercase tracking-widest text-sm">
+              Follow Us
+            </h5>
+            <div class="flex space-x-4">
+              <!-- Facebook Logo in Circle -->
+              <a
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-stellar transition-all border border-white/10"
+                href="https://www.facebook.com/share/1XQ6Een6tk/"
+                target="_top"
+                title="Facebook"
+                is-page="false"
+                is-add="false"
+                custom-href
+                onclick
+              >
+                <i
+                  class="fab fa-facebook-f text-white"
+                  target="_top"
+                  href="https://www.facebook.com/share/1XQ6Een6tk/"
+                  is-page="false"
+                  is-add="false"
+                  custom-href
+                  onclick
+                >
+                </i>
+              </a>
+              <a
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-stellar transition-all border border-white/10"
+                href="https://www.instagram.com/cosmopaths?igsh=cmw2MzZteGRvY2F4"
+                target="_top"
+                title="Instagram"
+                is-page="false"
+                is-add="false"
+                custom-href
+                onclick
+              >
+                <i
+                  class="fab fa-instagram text-white"
+                  target="_top"
+                  href="https://www.instagram.com/cosmopaths?igsh=cmw2MzZteGRvY2F4"
+                  is-page="false"
+                  is-add="false"
+                  custom-href
+                  onclick
+                >
+                </i>
+              </a>
+              <a
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-stellar transition-all border border-white/10"
+                href="https://www.youtube.com/@Cosmopath-k2d"
+                target="_top"
+                title="YouTube"
+                is-page="false"
+                is-add="false"
+                custom-href
+                onclick
+              >
+                <i
+                  class="fab fa-youtube text-white"
+                  target="_top"
+                  href="https://www.youtube.com/@Cosmopath-k2d"
+                  is-page="false"
+                  is-add="false"
+                  custom-href
+                  onclick
+                >
+                </i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-white/5 text-center text-gray-600 text-xs"
+        >
+          ©2026 Cosmos Explorer. All rights reserved. Data sourced from IAU &
+          NASA.
+        </div>
+      </div>
+    </footer>
+    <!-- [/MODULE] 3g4_Footer -- Site footer with social media and links -->
+    <!-- [JSMOD] h5j_Core Logic -->
+    <script id="core-logic">
+      document.addEventListener('DOMContentLoaded', function () {
+        initStars();
+        initSlider();
+        initScrollReveal();
+      });
+      function initStars() {
+        var container = document.getElementById('stars-container');
+        if (!container) return;
+        var starCount = 150;
+        for (var i = 0; i < starCount; i++) {
+          var star = document.createElement('div');
+          var size = Math.random() * 2 + 1;
+          star.style.position = 'absolute';
+          star.style.width = "".concat(size, "px");
+          star.style.height = "".concat(size, "px");
+          star.style.backgroundColor = '#fff';
+          star.style.borderRadius = '50%';
+          star.style.top = "".concat(Math.random() * 100, "%");
+          star.style.left = "".concat(Math.random() * 100, "%");
+          star.style.opacity = Math.random();
+          if (Math.random() > 0.5) {
+            star.classList.add('animate-pulse');
+            star.style.animationDuration = "".concat(Math.random() * 3 + 2, "s");
+          }
+          container.appendChild(star);
+        }
+      }
+      function initSlider() {
+        var slider = document.getElementById('outer-slider');
+        var nextBtn = document.getElementById('next-outer');
+        var prevBtn = document.getElementById('prev-outer');
+        if (nextBtn && prevBtn && slider) {
+          nextBtn.addEventListener('click', function () {
+            slider.scrollBy({
+              left: 400,
+              behavior: 'smooth'
+            });
+          });
+          prevBtn.addEventListener('click', function () {
+            slider.scrollBy({
+              left: -400,
+              behavior: 'smooth'
+            });
+          });
+        }
+      }
+      function initScrollReveal() {
+        var observerOptions = {
+          threshold: 0.1
+        };
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('opacity-100', 'translate-y-0');
+              entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+          });
+        }, observerOptions);
+        document.querySelectorAll('.glass-card').forEach(function (el) {
+          el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+          observer.observe(el);
+        });
+      }
+    </script>
+    <!-- [/JSMOD] h5j_Core Logic -- Star background, slider, and scroll reveal -->
+  </body>
+</html>
+
+
